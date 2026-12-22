@@ -1,5 +1,6 @@
 import { FiArrowUp, FiGithub, FiLinkedin } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 function Footer() {
   const { t, i18n } = useTranslation();
@@ -27,35 +28,7 @@ function Footer() {
       "
       dir={isArabic ? "rtl" : "ltr"}
     >
-      {/* Background Glow */}
-
-      <div
-        className="
-          absolute
-          -left-20
-          bottom-0
-          h-48
-          w-48
-          rounded-full
-          bg-blue-500/10
-          blur-3xl
-        "
-      />
-
-      <div
-        className="
-          absolute
-          -right-20
-          top-0
-          h-48
-          w-48
-          rounded-full
-          bg-orange-500/10
-          blur-3xl
-        "
-      />
-
-      <div className="relative mx-auto max-w-7xl px-6">
+      <div className="relative mx-auto max-w-6xl px-6">
         <div
           className="
             flex
@@ -160,8 +133,6 @@ function Footer() {
                 rounded-xl
                 bg-[#EA580C]
                 text-white
-                shadow-lg
-                shadow-orange-500/20
                 transition-all
                 duration-300
                 hover:-translate-y-1
@@ -195,6 +166,13 @@ function Footer() {
           <p>
             © {currentYear} Imad Teryaki. {t("footer_rights")}
           </p>
+
+          <Link
+            to="/datenschutz"
+            className="py-1 underline underline-offset-4 hover:text-orange-400"
+          >
+            {t("privacy")}
+          </Link>
 
           <p>{t("footer_built_with")}</p>
         </div>

@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
 
 .cv-shell {
     --navy: #050816;
@@ -43,10 +42,10 @@
 }
 
 .cv-shell .hero {
-    height: 62mm;
+    height: 48mm;
     background: var(--navy);
     color: #fff;
-    padding: 14mm 15mm 10mm;
+    padding: 8mm 15mm 7mm;
     position: relative;
     overflow: hidden
 }
@@ -111,7 +110,7 @@
     color: #fff
 }
 
-.cv-shell.headline {
+.cv-shell .headline {
     font-size: 8.5pt;
     margin: 4mm 0 0;
     color: #cbd5e1
@@ -124,7 +123,7 @@
 
 .cv-shell .contact-grid {
     display: grid;
-    gap: 2.5mm;
+    gap: 1.5mm;
     font-size: 7.6pt;
     padding-bottom: 1mm
 }
@@ -152,12 +151,16 @@
 }
 
 .cv-shell aside {
+    grid-column: 1;
+    grid-row: 1;
     background: linear-gradient(180deg, #f7f8fb 0%, #f4f5f8 100%);
     padding: 9mm 7.5mm 7mm 10mm;
     border-right: 1px solid var(--line)
 }
 
-.cv-shellarticle {
+.cv-shell article {
+    grid-column: 2;
+    grid-row: 1;
     padding: 9mm 11mm 7mm 11mm
 }
 
@@ -173,8 +176,8 @@
 }
 
 .cv-shell .section-heading span {
-    font-size: 8pt;
-    letter-spacing: .14em;
+    font-size: 8.5pt;
+    letter-spacing: .03em;
     color: var(--navy);
     font-weight: 800;
     white-space: nowrap
@@ -212,12 +215,6 @@
     color: var(--navy)
 }
 
-.cv-shell .stack-card-head b {
-    font-size: 6.6pt;
-    color: #c7cad2;
-    letter-spacing: .08em
-}
-
 .cv-shell .stack-tags {
     display: flex;
     flex-wrap: wrap;
@@ -235,9 +232,7 @@
 }
 
 .language {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
+    margin: 0;
     padding: 2mm 0;
     border-bottom: 1px solid #e2e5eb;
     font-size: 7.8pt
@@ -371,22 +366,17 @@
 }
 
 .cv-shell .project {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: start;
-    gap: 4mm;
-    padding: 3.6mm 4mm;
-    border: 1px solid #e7e9ef;
-    border-left: 1.2mm solid var(--orange);
-    border-radius: 2.6mm;
-    background: linear-gradient(135deg, #fff 55%, #fff7ed)
+    display: block;
+    padding-left: 3mm;
+    border-left: .6mm solid var(--orange)
 }
 
 .cv-shell .project-top {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 3mm;
-    margin-bottom: 1.5mm
+    gap: 1mm 3mm;
+    margin-bottom: .8mm
 }
 
 .cv-shell .project-top h3 {
@@ -398,7 +388,7 @@
     font-weight: 800;
     letter-spacing: .09em;
     color: var(--orange);
-    padding: 1mm 1.5mm;
+    padding: .6mm 1.5mm;
     border-radius: 99px;
     background: #fff0e7
 }
@@ -411,11 +401,13 @@
     margin: 0
 }
 
-.project>svg {
-    width: 14px;
-    height: 14px;
-    color: var(--orange);
-    stroke-width: 1.8
+.cv-shell .project + .project {
+    margin-top: 2.8mm
+}
+
+.cv-shell .project .project-url {
+    font-size: 6.8pt;
+    color: #9a3412
 }
 
 .cv-shell .education {
@@ -563,5 +555,57 @@
     .print-button {
         right: 14px;
         bottom: 14px
+    }
+}
+
+/* Tailwind's reset removes heading weights and list bullets. */
+.cv-shell h1 {
+    font-weight: 800;
+}
+
+.cv-shell h3 {
+    font-weight: 700;
+}
+
+.cv-shell .experience ul {
+    list-style: disc;
+}
+
+/* Phones and small tablets: one readable column. The A4 print layout is untouched. */
+@media screen and (max-width: 850px) {
+    .cv-shell .page {
+        width: 100%;
+        height: auto;
+        margin: 0;
+        overflow: visible;
+    }
+
+    .cv-shell .hero {
+        height: auto;
+        padding: 84px 22px 32px;
+    }
+
+    .cv-shell .hero-content,
+    .cv-shell .content {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+    }
+
+    .cv-shell .content > article,
+    .cv-shell .content > aside {
+        grid-column: 1;
+        grid-row: auto;
+        padding: 28px 22px;
+    }
+
+    .cv-shell .content > aside {
+        padding-bottom: 96px;
+    }
+
+    .cv-shell .contact-grid,
+    .cv-shell .profile,
+    .cv-shell .experience li,
+    .cv-shell .project p {
+        font-size: 14px;
     }
 }

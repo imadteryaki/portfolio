@@ -84,8 +84,9 @@ function ProjectModal({
 
         setFormData((previous) => ({
             ...previous,
-            image: "",
-            imagePublicId: "",
+            [name]: type === "checkbox" ? checked : value,
+            // A manually entered URL no longer belongs to the uploaded file.
+            ...(name === "image" && { imagePublicId: "" }),
         }));
     };
 

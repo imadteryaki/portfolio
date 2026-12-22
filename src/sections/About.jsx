@@ -15,21 +15,6 @@ function About() {
         pt-24
       "
     >
-      {/* Background Glow */}
-
-      <div
-        className="
-          absolute
-          left-20
-          top-20
-          h-72
-          w-72
-          rounded-full
-          bg-orange-500/10
-          blur-3xl
-        "
-      />
-
       <div
         className="
           mx-auto
@@ -64,34 +49,6 @@ function About() {
           }}
           className="relative flex justify-center"
         >
-          {/* Orange Glow */}
-
-          <div
-            className="
-              absolute
-              h-[27rem]
-              w-[27rem]
-              rounded-full
-              bg-orange-500/20
-              blur-3xl
-            "
-          />
-
-          {/* Blue Glow */}
-
-          <div
-            className="
-              absolute
-              -bottom-10
-              -right-6
-              h-78
-              w-78
-              rounded-full
-              bg-blue-500/20
-              blur-3xl
-            "
-          />
-
           <div
             className="
               relative
@@ -100,11 +57,11 @@ function About() {
               border-white/10
               bg-white/5
               p-3
-              backdrop-blur-xl
             "
           >
             <motion.img
-              src="/images/profile.png"
+              src="/images/profile.webp"
+              loading="lazy"
               alt="Imad Teryaki"
               whileHover={{
                 scale: 1.04,
@@ -122,8 +79,6 @@ function About() {
                 border-orange-500/20
                 object-cover
                 object-top
-                shadow-2xl
-                shadow-orange-500/20
                 ring-1
                 ring-white/10
               "
@@ -154,17 +109,6 @@ function About() {
           className="md:col-span-2"
           dir={isArabic ? "rtl" : "ltr"}
         >
-          <p
-            className="
-              font-semibold
-              uppercase
-              tracking-wider
-              text-orange-500
-            "
-          >
-            {t("about_label")}
-          </p>
-
           <h2
             className="
               mt-4
@@ -219,7 +163,6 @@ function About() {
               border-white/10
               bg-white/5
               p-7
-              backdrop-blur-xl
               transition-colors
               duration-300
               hover:border-orange-500/20

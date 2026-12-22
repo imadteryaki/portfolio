@@ -20,11 +20,7 @@ function ScrollProgress() {
         h-[3px]
         w-full
         origin-left
-        bg-gradient-to-r
-        from-orange-600
-        via-orange-500
-        to-blue-500
-        shadow-[0_0_12px_rgba(234,88,12,0.7)]
+        bg-orange-500
       "
     />
   );

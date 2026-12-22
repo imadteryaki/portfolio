@@ -1,11 +1,14 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 
 import HomePage from "./pages/HomePage";
-import CVPage from "./pages/CVPage";
-import AdminLogin from "./pages/AdminLogin";
-import AdminDashboard from "./pages/AdminDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
+
+const CVPage = lazy(() => import("./pages/CVPage"));
+const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
+const AdminLogin = lazy(() => import("./pages/AdminLogin"));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 
 function App() {
   return (
@@ -36,9 +39,11 @@ function App() {
         }}
       />
 
+    <Suspense fallback={null}>
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/cv" element={<CVPage />} />
+      <Route path="/datenschutz" element={<PrivacyPage />} />
       <Route path="/admin/login" element={<AdminLogin />} />
       <Route
         path="/admin/dashboard"
@@ -49,6 +54,7 @@ function App() {
         }
       />
     </Routes>
+    </Suspense>
     </>
   );
 }

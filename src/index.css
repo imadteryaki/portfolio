@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import "@fontsource-variable/space-grotesk";
 
 @import "tailwindcss";
 
@@ -13,7 +13,7 @@ body {
   min-height: 100%;
   margin: 0;
   overflow-x: hidden;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Space Grotesk Variable", sans-serif;
 }
 
 #root {
@@ -22,26 +22,8 @@ body {
 }
 
 
-@keyframes gridMove {
-  from {
-    transform: translateY(0);
-  }
-
-  to {
-    transform: translateY(60px);
-  }
-}
-
-.animate-grid {
-  animation: gridMove 8s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .animate-grid {
-    animation: none;
   }
 }

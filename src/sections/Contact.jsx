@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
 
 import {
@@ -22,7 +24,7 @@ const contactItems = [
   },
   {
     labelKey: "contact_location",
-    value: "Germany",
+    value: "Wuppertal, Germany",
     href: null,
     icon: FiMapPin,
   },
@@ -69,42 +71,40 @@ function Contact() {
 
   const isArabic = i18n.language.startsWith("ar");
 
+  const [sending, setSending] = useState(false);
+
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const loadingToast = toast.loading("Sending your message...");
+    const form = event.currentTarget;
+    const values = Object.fromEntries(new FormData(form));
+
+    setSending(true);
+    const loadingToast = toast.loading(t("contact_sending"));
 
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL}/contact`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+        // A sleeping backend needs up to a minute to start.
+        signal: AbortSignal.timeout(60000),
       });
-
-      const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Failed to send message.");
+        throw new Error(`Contact request failed: ${response.status}`);
       }
 
-      toast.success("Your message was sent successfully!", {
-        id: loadingToast,
-      });
-
-      setFormData({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-      });
-    } catch (error) {
-      toast.error(error.message || "Something went wrong.", {
-        id: loadingToast,
-      });
+      toast.success(t("contact_sent"), { id: loadingToast });
+      form.reset();
+    } catch {
+      // Keep the visitor's text in the form and point them to email.
+      toast.error(t("contact_failed"), { id: loadingToast, duration: 12000 });
+    } finally {
+      setSending(false);
     }
   };
+
 
   return (
     <section
@@ -115,55 +115,14 @@ function Contact() {
         pt-24
       "
     >
-      {/* Background Glows */}
-
       <div
-        aria-hidden="true"
-        className="
-          absolute
-          -left-32
-          top-32
-          h-80
-          w-80
-          rounded-full
-          bg-blue-500/10
-          blur-3xl
-        "
-      />
-
-      <div
-        aria-hidden="true"
-        className="
-          absolute
-          -right-32
-          bottom-20
-          h-80
-          w-80
-          rounded-full
-          bg-orange-500/10
-          blur-3xl
-        "
-      />
-
-      <div
-        className="relative mx-auto max-w-7xl px-6"
+        className="relative mx-auto max-w-6xl px-6"
         dir={isArabic ? "rtl" : "ltr"}
       >
         {/* Section Heading */}
 
         <Reveal direction="up">
           <div className="mx-auto max-w-3xl text-center">
-            <p
-              className="
-                font-semibold
-                uppercase
-                tracking-[0.2em]
-                text-orange-500
-              "
-            >
-              {t("contact_label")}
-            </p>
-
             <h2
               className="
                 mt-4
@@ -221,7 +180,6 @@ function Contact() {
                 border-white/10
                 bg-white/[0.04]
                 p-7
-                backdrop-blur-xl
                 md:p-9
               "
             >
@@ -382,7 +340,6 @@ function Contact() {
                     shrink-0
                     rounded-full
                     bg-green-400
-                    shadow-[0_0_15px_rgba(74,222,128,0.8)]
                   "
                 />
 
@@ -409,7 +366,6 @@ function Contact() {
                 border-white/10
                 bg-white/[0.04]
                 p-7
-                backdrop-blur-xl
                 md:p-9
               "
             >
@@ -588,6 +544,7 @@ function Contact() {
 
               <motion.button
                 type="submit"
+                disabled={sending}
                 whileHover={{
                   scale: 1.02,
                 }}
@@ -608,8 +565,6 @@ function Contact() {
                   py-4
                   font-semibold
                   text-white
-                  shadow-lg
-                  shadow-orange-500/20
                   transition-colors
                   duration-300
                   hover:bg-[#C2410C]
@@ -633,6 +588,16 @@ function Contact() {
 
                 {t("contact_send")}
               </motion.button>
+
+              <p className="mt-4 text-sm text-white/60">
+                {t("contact_privacy")}{" "}
+                <Link
+                  to="/datenschutz"
+                  className="text-orange-400 underline underline-offset-4 hover:text-orange-300"
+                >
+                  {t("privacy")}
+                </Link>
+              </p>
             </form>
           </Reveal>
         </div>

@@ -17,8 +17,11 @@ function LanguageSwitcher() {
     function changeLanguage(code) {
         i18n.changeLanguage(code);
 
-        document.documentElement.dir =
-            code === "ar" ? "rtl" : "ltr";
+        try {
+            localStorage.setItem("language", code);
+        } catch {
+            // Storage can be blocked; the choice then lasts for this visit only.
+        }
 
         setOpen(false);
     }

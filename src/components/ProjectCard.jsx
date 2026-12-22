@@ -2,6 +2,9 @@ import { motion } from "framer-motion";
 import { FiGithub, FiExternalLink } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 
+const linkClass =
+  "inline-flex items-center gap-2 py-1 text-sm font-semibold text-orange-400 transition-colors hover:text-orange-300";
+
 function ProjectCard({
   title,
   description,
@@ -17,12 +20,6 @@ function ProjectCard({
     planned: t("project.statuses.planned"),
     "in-development": t("project.statuses.inDevelopment"),
     completed: t("project.statuses.completed"),
-  };
-
-  const statusIcons = {
-    planned: "📋",
-    "in-development": "🚧",
-    completed: "✅",
   };
 
   const statusStyles = {
@@ -45,12 +42,14 @@ function ProjectCard({
       }}
       className="
         group
+        flex
+        h-full
+        flex-col
         overflow-hidden
         rounded-2xl
         border
         border-white/10
         bg-white/5
-        backdrop-blur-xl
         transition-colors
         duration-300
         hover:border-orange-500/30
@@ -59,116 +58,20 @@ function ProjectCard({
     >
       {/* Project Image */}
 
-      <div className="relative h-40 overflow-hidden sm:h-44">
-        {image ? (
+      {image && (
+        <div className="aspect-video overflow-hidden border-b border-white/10">
           <img
             src={image}
-            alt={title}
+            alt={`${title}: Screenshot`}
             loading="lazy"
-            className="
-              h-full
-              w-full
-              object-cover
-              transition-transform
-              duration-500
-              group-hover:scale-105
-            "
+            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
           />
-        ) : (
-          <div
-            className="
-              flex
-              h-full
-              w-full
-              flex-col
-              items-center
-              justify-center
-              bg-gradient-to-br
-              from-blue-950
-              via-blue-900
-              to-orange-950
-            "
-          >
-            <span className="text-4xl">
-              {statusIcons[status] || "📁"}
-            </span>
-
-            <span className="mt-2 text-sm font-medium text-white/70">
-              {currentStatus}
-            </span>
-          </div>
-        )}
-
-        {/* Links Overlay */}
-
-        {(github || liveDemo) && (
-          <div
-            className="
-              absolute
-              inset-0
-              flex
-              items-center
-              justify-center
-              gap-3
-              bg-black/60
-              opacity-0
-              transition-opacity
-              duration-300
-              group-hover:opacity-100
-            "
-          >
-            {github && (
-              <a
-                href={github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${title} GitHub`}
-                className="
-                  rounded-full
-                  border
-                  border-white/10
-                  bg-white/10
-                  p-2.5
-                  text-white
-                  backdrop-blur-md
-                  transition
-                  hover:border-orange-500
-                  hover:bg-orange-500
-                "
-              >
-                <FiGithub size={18} />
-              </a>
-            )}
-
-            {liveDemo && (
-              <a
-                href={liveDemo}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${title} Live Demo`}
-                className="
-                  rounded-full
-                  border
-                  border-white/10
-                  bg-white/10
-                  p-2.5
-                  text-white
-                  backdrop-blur-md
-                  transition
-                  hover:border-orange-500
-                  hover:bg-orange-500
-                "
-              >
-                <FiExternalLink size={18} />
-              </a>
-            )}
-          </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Project Content */}
 
-      <div className="p-5">
+      <div className="flex flex-1 flex-col p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <h3
             className="
@@ -233,6 +136,36 @@ function ProjectCard({
                 {tech}
               </span>
             ))}
+          </div>
+        )}
+
+        {(github || liveDemo) && (
+          <div className="mt-auto flex flex-wrap gap-5 pt-5">
+            {github && (
+              <a
+                href={github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${title}: GitHub`}
+                className={linkClass}
+              >
+                <FiGithub size={17} aria-hidden="true" />
+                GitHub
+              </a>
+            )}
+
+            {liveDemo && (
+              <a
+                href={liveDemo}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${title}: Live`}
+                className={linkClass}
+              >
+                <FiExternalLink size={17} aria-hidden="true" />
+                Live
+              </a>
+            )}
           </div>
         )}
       </div>

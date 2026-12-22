@@ -1,5 +1,11 @@
 import nodemailer from "nodemailer";
 
+const escapeHtml = (value) =>
+  String(value).replace(
+    /[&<>"']/g,
+    (char) => `&#${char.charCodeAt(0)};`
+  );
+
 export const sendContactEmail = async (req, res) => {
   try {
     const { name, email, subject, message } = req.body;
@@ -27,14 +33,14 @@ export const sendContactEmail = async (req, res) => {
       html: `
         <h2>New message from your portfolio website</h2>
 
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Subject:</strong> ${subject}</p>
+        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+        <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
 
         <hr />
 
         <p><strong>Message:</strong></p>
-        <p>${message}</p>
+        <p>${escapeHtml(message)}</p>
 
         <hr />
 
