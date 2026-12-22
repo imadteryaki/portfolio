@@ -4,18 +4,19 @@ import app from "./app.js";
 import connectDB from "./config/db.js";
 
 const PORT = process.env.PORT || 5000;
+const DB_RETRY_MS = 60_000;
 
-const startServer = async () => {
+// The contact form needs no database, so the API starts without waiting for it.
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
+
+const connectWithRetry = async () => {
   try {
     await connectDB();
-
-    app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-    });
-  } catch (error) {
-    console.error("Server startup error:", error);
-    process.exit(1);
+  } catch {
+    setTimeout(connectWithRetry, DB_RETRY_MS);
   }
 };
 
-startServer();
+connectWithRetry();

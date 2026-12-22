@@ -127,9 +127,9 @@ export default function PrivacyPage() {
           <p>
             Wenn Sie das Kontaktformular nutzen, verarbeite ich Ihren Namen,
             Ihre E-Mail-Adresse, den Betreff und Ihre Nachricht. Die Angaben
-            werden über die Schnittstelle bei Render als E-Mail an mein
-            Postfach bei Gmail gesendet. In der Datenbank dieser Website werden
-            sie nicht gespeichert. Gmail wird in Europa von der Google Ireland
+            werden über den Server der Website bei Vercel als E-Mail an mein
+            Postfach bei Gmail gesendet. In einer Datenbank dieser Website
+            werden sie nicht gespeichert. Gmail wird in Europa von der Google Ireland
             Limited, Gordon House, Barrow Street, Dublin 4, Irland, angeboten.
             Schreiben Sie mir direkt per E-Mail, gilt für Ihre Angaben dasselbe.
           </p>

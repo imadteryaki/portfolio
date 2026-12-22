@@ -83,12 +83,11 @@ function Contact() {
     const loadingToast = toast.loading(t("contact_sending"));
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/contact`, {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
-        // A sleeping backend needs up to a minute to start.
-        signal: AbortSignal.timeout(60000),
+        signal: AbortSignal.timeout(30000),
       });
 
       if (!response.ok) {
@@ -369,6 +368,16 @@ function Contact() {
                 md:p-9
               "
             >
+              {/* Spam trap, see api/contact.js */}
+              <input
+                type="text"
+                name="extra_check"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
+
               <h3 className="text-2xl font-bold text-white">
                 {t("contact_form_title")}
               </h3>
@@ -393,6 +402,7 @@ function Contact() {
                   <input
                     id="name"
                     name="name"
+                    maxLength={100}
                     type="text"
                     required
                     autoComplete="name"
@@ -435,6 +445,7 @@ function Contact() {
                   <input
                     id="email"
                     name="email"
+                    maxLength={200}
                     type="email"
                     required
                     autoComplete="email"
@@ -477,6 +488,7 @@ function Contact() {
                   <input
                     id="subject"
                     name="subject"
+                    maxLength={200}
                     type="text"
                     required
                     placeholder={t("contact_subject_placeholder")}
@@ -518,6 +530,7 @@ function Contact() {
                   <textarea
                     id="message"
                     name="message"
+                    maxLength={5000}
                     required
                     rows={6}
                     placeholder={t("contact_message_placeholder")}
